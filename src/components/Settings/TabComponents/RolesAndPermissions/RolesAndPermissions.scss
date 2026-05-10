@@ -1,0 +1,437 @@
+.role-management-container {
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+
+    @media(max-width: 768px) {
+        padding: 0;
+        // padding: 0 24px;
+    }
+
+    padding: 24px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    .role-management-form {
+        z-index: 10;
+        max-width: 100%;
+        // margin: 0 auto;
+        // min-height: 100px;
+        padding: 0;
+
+        @media(max-width: 768px) {
+            // padding: 0 0;
+        }
+
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+
+        .input-title-description {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
+
+            .title {
+                color: #10303F;
+                font-size: 16px;
+                line-height: 24px;
+                font-weight: 500;
+            }
+
+            .description {
+                color: #2C3D4A;
+                font-size: 16px;
+                line-height: 24px;
+                font-weight: 400;
+            }
+        }
+
+        .input-container {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+
+            .label {
+                color: #10303F;
+                font-size: 16px;
+                line-height: 24px;
+                font-weight: 500;
+            }
+
+            .select-input {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 12px;
+            }
+
+            .select-input,
+            input,
+            button {
+                width: 100%;
+                height: 56px;
+                padding: 10px 15px;
+                outline: none;
+                border-radius: 6px;
+                border: 0.3px solid var(--Border-Normal, #BFC0C0);
+
+                &:disabled {
+                    background: var(--Miscellaneous-Button---Disabeld-BG, rgba(118, 118, 128, 0.12));
+                }
+
+                color: #2C3D4A;
+                font-size: 16px;
+                line-height: 24px;
+                font-weight: 500;
+            }
+
+            input {
+                transition: all 0.3s ease-in-out;
+
+                &:focus {
+                    border: 0.3px solid #284CA8;
+                    box-shadow: 0 0 0 2px rgba(24, 87, 97, 0.2);
+
+                    /* Additional password validation styles */
+                    &:invalid {
+                        border: 0.3px solid #d51616ff;
+                        box-shadow: 0 0 4px rgba(220, 53, 69, 0.4);
+                    }
+                }
+            }
+
+            button {
+                background: #FFF;
+                transition: all 0.3s ease-in-out;
+                opacity: 1;
+                border-radius: 3px;
+                border: 0.3px solid #F04438;
+                color: #F04438;
+
+                &:hover,
+                &:active {
+                    opacity: 0.65;
+                }
+            }
+        }
+
+        @media(max-width: 1024px) {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
+
+            .input-title-description,
+            .input-container {
+                max-width: 100%;
+                flex: none;
+
+                // .select-input,
+                // button {
+                //     max-width: 100%;
+                // }
+            }
+        }
+    }
+}
+
+.roles-and-permissions-settings-table {
+    // height: 100%;
+    width: 100%;
+    max-height: calc(100vh - 56px - 24px - 46px - 24px - 50px - 66px);
+    padding-bottom: 10px;
+    // padding-left: 10px;
+    /* remove padding-right that might interfere with scrollbar width */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-y: auto;
+    // scrollbar-gutter: stable; // prevents layout shift when scrollbar appears
+    scrollbar-gutter: stable both-edges; // prevents layout shift when scrollbar appears
+
+    @media(max-width: 1240px) {
+        padding: 0;
+        // width: 100%;
+        max-height: calc(100vh - 206px);
+
+        @media(max-width: 7680px) {
+
+            max-height: calc(100vh - 56px - 78px - 10px);
+        }
+    }
+
+    table,
+    td,
+    tr,
+    tbody,
+    thead {
+        overflow: visible !important;
+    }
+
+
+    table {
+        width: 1048px;
+        margin: 0 auto;
+        max-width: 100%;
+        border-radius: 8px;
+        border-collapse: collapse;
+        table-layout: fixed;
+
+        th,
+        td {
+            /* Set a consistent height/min-height for all cells (desktop) */
+            height: 60px;
+            min-height: 60px;
+            line-height: 26px;
+            vertical-align: middle;
+            /* Ensure content is centered */
+
+            @media(max-width: 768px) {
+                /* Set a consistent height/min-height for all cells (mobile override) */
+                height: 56px;
+                min-height: 56px;
+            }
+        }
+
+        thead {
+            position: relative;
+
+            position: sticky;
+            // @media(max-width: 768px) {
+            //     position: sticky;
+            // }
+
+            top: 0;
+            background: #FFF;
+            z-index: 99;
+            transition: all 0.3s ease-in-out;
+
+            &::after {
+                content: "";
+                position: absolute;
+                left: 0;
+                bottom: 0;
+                width: 100%;
+                height: 0.3px;
+                background: #D3D3D3;
+                z-index: 10;
+            }
+
+            tr {
+                th {
+                    /* Height is already set by the global th/td rule above */
+                    padding: 0 24px;
+                    color: var(--Content-Title, #04112F);
+                    font-size: 16px;
+                    font-weight: 500;
+                    line-height: 22px;
+                    letter-spacing: 0.16px;
+                    vertical-align: middle;
+                    /* Ensure header alignment */
+
+                    &:first-child {
+                        padding: 0 24px 0 60px;
+                        width: 40%;
+                        text-align: left;
+                    }
+
+                    @media(max-width: 1024px) {
+                        &:first-child {
+                            width: 25%;
+                        }
+
+                        // &:nth-child(3) {
+                        //     width: 15%;
+                        // }
+
+                    }
+
+                    @media(max-width: 768px) {
+
+                        &:first-child {
+                            padding: 0 22px 0 35px;
+                            // width: auto !important;
+                        }
+
+                        // &:nth-child(3) {
+                        //     padding: 0 22px 0 35px;
+                        //     text-align: right;
+                        // }
+                    }
+
+                    // &:nth-child(2) {
+                    //     width: 25%;
+
+                    //     @media(max-width: 768px) {
+                    //         display: none;
+                    //     }
+                    // }
+
+                    &:last-child {
+                        width: 10%;
+                        text-align: right;
+                    }
+                }
+            }
+
+        }
+
+        tbody {
+            tr {
+                border-bottom: 0.3px solid #D3D3D3;
+
+                td {
+                    // cursor: pointer;
+                    /* Height is already set by the global th/td rule above */
+                    padding: 0 24px;
+                    color: #10303F;
+                    text-align: center;
+                    font-size: 16px;
+                    font-weight: 400;
+                    line-height: 26px;
+                    vertical-align: middle;
+                    /* keep content vertically centered */
+                    box-sizing: border-box;
+                    overflow: hidden;
+                    /* prevent content from expanding the cell */
+                    white-space: nowrap;
+                    text-overflow: ellipsis;
+                    cursor: pointer;
+
+                    /* FIRST COLUMN: keep table-cell but layout its children inline */
+                    &:first-child {
+                        text-align: left;
+
+                        /* don't set display:flex on the td — use inline-block / vertical align */
+                        img {
+                            vertical-align: middle;
+                            display: inline-block;
+                            // width: 28px;
+                            // height: 26px;
+                        }
+
+                        p {
+                            display: inline-block;
+                            vertical-align: middle;
+                            margin: 0 0 0 10px;
+                            max-width: calc(100% - 48px);
+                        }
+                    }
+
+                    /* LAST COLUMN: actions */
+                    &:last-child {
+                        text-align: right;
+
+                        img {
+                            cursor: pointer;
+                        }
+
+                        button {
+                            cursor: pointer;
+                            border-radius: 4px;
+                            border: 0.4px solid #999;
+                            background: #FFF;
+                            display: inline-flex;
+                            align-items: center;
+                            justify-content: center;
+                            height: 26px;
+                            width: 40px;
+                            opacity: 0.7;
+                            transition: 0.3s;
+
+                            &:hover {
+                                opacity: 1;
+                            }
+                        }
+                    }
+
+                    /* ⭐ MOBILE OVERRIDE */
+                    @media (max-width: 768px) {
+                        height: 56px !important;
+
+                        // &:nth-child(2) {
+                        //     display: none;
+                        // }
+
+                        &:last-child {
+                            padding: 0 24px;
+                            display: table-cell;
+                            text-align: right;
+                            vertical-align: middle;
+                        }
+                    }
+
+                    // &:nth-child(3) {
+                    //     text-align: center;
+                    //     display: flex;
+                    //     align-items: center;
+                    //     justify-content: center;
+
+                    //     @media (max-width: 768px) {
+                    //         justify-content: flex-end;
+
+                    //     }
+                    // }
+
+                    // .select-input {
+                    //     width: 180px;
+                    //     display: flex;
+                    //     justify-content: space-between;
+                    //     align-items: center;
+                    //     gap: 12px;
+                    //     height: 44px;
+                    //     padding: 10px 15px;
+                    //     outline: none;
+                    //     border-radius: 3px;
+                    //     border: 0.3px solid var(--Border-Normal, #BFC0C0);
+
+                    //     &:disabled {
+                    //         background: var(--Miscellaneous-Button---Disabeld-BG, rgba(118, 118, 128, 0.12));
+                    //     }
+
+                    //     color: #2C3D4A;
+                    //     font-size: 16px;
+                    //     line-height: 24px;
+                    //     font-weight: 400;
+                    // }
+
+                    /* MOBILE: hide the client-id column but preserve layout */
+                    // @media (max-width: 768px) {
+                    //     /* Height is already set by the global th/td mobile override above */
+
+                    //     &:nth-child(2),
+                    //     &:last-child {
+                    //         display: none;
+                    //         /* hide the column */
+                    //     }
+
+                    //     &:first-child,
+                    //     &:nth-child(3) {
+                    //         padding: 0 24px;
+                    //         // width: auto !important;
+                    //     }
+
+                    //     &:nth-child(3) {
+                    //         text-align: right;
+                    //     }
+
+                    //     /* ensure last column remains visible and aligned */
+                    //     // &:last-child {
+                    //     //     display: table-cell;
+                    //     //     /* keep table semantics */
+                    //     //     text-align: right;
+                    //     //     vertical-align: middle;
+                    //     // }
+
+                    // }
+                }
+            }
+        }
+    }
+
+}

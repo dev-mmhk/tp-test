@@ -1,0 +1,111 @@
+.protected-layout {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  width: 100vw;
+  overflow: auto;
+
+  .layout-header {
+    // background: linear-gradient(90deg, #000D3A 0.79%, #002BBC 40%, #002BBC 60%, #000D3A 100%);
+    // background: linear-gradient(90deg, #000D3A 0.79%, #0058BC 40%, #0058BC 60%, #000D3A 100%);
+    background: linear-gradient(90deg, #000 0.79%, #011540 40%, #01143F 60%, #000 100%);
+    width: 100%;
+    padding: 0 26px 0 14px;
+    height: 56px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-sizing: border-box;
+
+    @media(max-width: 768px) {
+      padding: 8px 14px;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+
+      .mobile-menu-bar {
+        display: none;
+
+        @media(max-width: 768px) {
+          display: block;
+        }
+      }
+
+      .logo-title-container {
+        display: flex;
+        align-items: center;
+      }
+
+    }
+
+    .header-spacers {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 24px;
+    }
+  }
+
+  .layout-container {
+    height: calc(100vh - 56px);
+    // overflow: hidden;
+    display: flex;
+
+
+
+    .layout-sidebar {
+      display: flex;
+
+      @media(max-width: 768px) {
+        display: none;
+      }
+
+      width: 70px;
+      flex-direction: column;
+      align-items: center;
+      box-sizing: border-box;
+      border-right: 0.5px solid rgba(128, 128, 128, 0.74);
+      background: #FFF;
+    }
+
+    .layout-content {
+      flex: 1;
+      box-sizing: border-box;
+      overflow-y: auto;
+
+      &::-webkit-scrollbar-thumb {
+        // background: #02a3204d;
+        // background: transparent;
+        background: #D6DAE180;
+        border-radius: 10px;
+        cursor: pointer;
+        min-height: 30px;
+        /* Set your desired fixed height */
+        max-height: 30px;
+        /* Ensure it doesn't exceed the desired fixed height */
+        background-clip: padding-box;
+      }
+
+      // &:hover::-webkit-scrollbar-thumb {
+      //     /* The color you want to appear on hover */
+      //     background: #D6DAE180;
+      // }
+
+
+      &::-webkit-scrollbar {
+        height: 10px;
+        width: 0;
+      }
+
+      &::-webkit-scrollbar-track {
+        box-shadow: inset 0 0 5px #fff;
+        background: #fff;
+        /* Match this margin to the height of your sticky header (76px) */
+        margin: 76px 0 0 0;
+      }
+    }
+  }
+}

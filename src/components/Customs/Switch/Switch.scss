@@ -1,0 +1,23 @@
+.switch-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.15s ease;
+
+    img {
+        cursor: pointer;
+    }
+
+    &:active {
+        transform: scale(0.92);
+    }
+}
+
+.switch-image {
+    transition: opacity 0.25s ease-in-out, transform 0.3s ease;
+    opacity: 1;
+}
+
+.switch-container:active .switch-image {
+    transform: scale(0.95);
+}

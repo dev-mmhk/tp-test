@@ -1,0 +1,33 @@
+.logo-title {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 22px;
+
+    @media(max-width: 768px) {
+        margin-bottom: 14px;
+        width: 100%;
+        padding: 0 10px;
+        // @media(max-width: 360px) {
+        //     width: 100%;
+        //     padding: 10px 10px;
+        // }
+    }
+
+    .logo-image {
+        width: 203px;
+        height: 40px;
+        max-height: 100%;
+    }
+
+    h1 {
+        color: #0B2D2D;
+        font-size: 18px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 26px;
+        /* 144.444% */
+    }
+}

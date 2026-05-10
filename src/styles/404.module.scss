@@ -1,0 +1,93 @@
+.not-found-container {
+  height: 100vh;
+  width: 100vw;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+  background-color: #000000;
+  color: #0058BC;
+
+  .top-navbar {
+    display: none;
+
+    @media(max-width: 768px) {
+      width: 100%;
+      height: 56px;
+      // background: linear-gradient(313deg,
+      //     #0B2D2D 0.79%,
+      //     #187276 47.79%,
+      //     #187276 55.79%,
+      //     #0B2D2D 100.79%);
+      // background: linear-gradient(13deg, rgba(42, 123, 155, 1) 0%, rgba(28, 116, 127, 1) 31%, rgba(44, 127, 139, 1) 54%, rgba(92, 157, 173, 1) 67%, rgba(97, 160, 177, 1) 100%, rgba(117, 173, 191, 1) 100%, rgba(24, 114, 118, 1) 100%, rgba(24, 114, 118, 1) 100%);
+      // background: linear-gradient(90deg, #0B2D2D 0.79%, #125052 47%, #156164 55%, #0B2D2D 100%);
+      // background: linear-gradient(90deg, #000D3A 0.79%, #033082 25.81%, #0047B1 50.84%, #042E7A 75.86%, #000D3A 100.89%);
+      background: linear-gradient(90deg, #000D3A 0.79%, #0058BC 40%, #0058BC 60%, #000D3A 100%);
+      color: #FFFFFF;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+  }
+
+  .details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 705px;
+    max-width: 100%;
+    padding: 10px;
+
+    @media(max-width: 768px) {
+      width: 100%;
+      padding: 52px 10px;
+    }
+
+    h1 {
+      font-size: 100px;
+      font-weight: 600;
+      line-height: 120px;
+      margin-bottom: 44px;
+    }
+
+    p {
+      font-weight: 600;
+      font-size: 26px;
+      line-height: 50px;
+    }
+
+    .back-home-btn {
+      margin-top: 44px;
+      cursor: pointer;
+      background: $submit-btn-bg;
+      color: #ffffff;
+      border-radius: 34px;
+      border: 0.3px solid #D6DAE1;
+      font-size: 16px;
+      line-height: 26px;
+      font-weight: 700;
+      width: 370px;
+      height: 46px;
+      transition: all 0.4s ease-in-out;
+
+      &:hover {
+        opacity: 0.9;
+      }
+
+      @media(max-width: 380px) {
+        width: 100%;
+        height: auto;
+        padding: 10px 40px;
+      }
+    }
+  }
+}

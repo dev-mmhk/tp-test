@@ -1,0 +1,244 @@
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.failed-to-load {
+  height: calc(100vh - 56px);
+  width: 100%;
+  max-width: 95%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  h1 {
+    font-size: 24px;
+    font-weight: 600;
+    color: #000;
+  }
+}
+
+.radio-buttons {
+  margin: 0;
+  width: 100%;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  .buttons-and-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    img {
+      cursor: pointer;
+    }
+
+    .title {
+      cursor: pointer;
+      color: var(--Content-Secondary, #272C35);
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 20px;
+    }
+  }
+}
+
+.inner-dropdown {
+  z-index: 9999;
+  margin-top: 7px !important;
+  border-radius: 4px !important;
+  border: 0.3px solid var(--Border-Normal-Secondary, #AAB2C0) !important;
+  box-shadow: 0 0 30px 2px rgba(0, 0, 0, 0.10) !important;
+}
+
+.full-td-inner-dropdown {
+  z-index: 9999;
+  margin-top: -20px !important;
+  border-radius: 4px !important;
+  border: 0.3px solid var(--Border-Normal-Secondary, #AAB2C0) !important;
+  box-shadow: 0 0 30px 2px rgba(0, 0, 0, 0.10) !important;
+}
+
+// no-arrow
+.no-up-down-arrow::-webkit-outer-spin-button,
+.no-up-down-arrow::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+// firefox
+.no-up-down-arrow {
+  -moz-appearance: textfield;
+}
+
+.error-field {
+  transition: all 0.3s ease-in-out;
+  border-radius: 6px !important;
+  border: 0.3px solid #BF0020 !important;
+}
+
+.error-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  p {
+    color: #BF0020;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 26px;
+  }
+}
+
+.p-transparent {
+  color: transparent;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 26px;
+}
+
+/* Status badge */
+.status {
+  height: 25px;
+  padding: 2px 8px;
+  padding-bottom: 4px;
+  display: inline-block;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  text-transform: capitalize;
+
+  &.queued {
+    background: #FFF7ED;
+    color: #C2410C;
+    border: 1px solid #FED7AA;
+  }
+
+  &.unknown {
+    background: #F3F4F6;
+    color: #6B7280;
+    border: 1px solid #E5E7EB;
+  }
+
+  &.received {
+    background: #EAF6FF;
+    color: #0369A1;
+    border: 1px solid #BAE6FD;
+  }
+
+  &.processing,
+  &.provider-processing {
+    background: #EEF2FF;
+    color: #4338CA;
+    border: 1px solid #C7D2FE;
+  }
+
+  &.materializing {
+    background: #ECFEFF;
+    color: #0E7490;
+    border: 1px solid #A5F3FC;
+  }
+
+  &.retrying {
+    background: #FFF1F2;
+    color: #E11D48;
+    border: 1px solid #FECDD3;
+  }
+
+  &.awaitingForProvider {
+    background: #F1F5F9;
+    color: #475569;
+    border: 1px solid #CBD5E1;
+  }
+
+  &.providerProcessing {
+    background: #F5F3FF;
+    color: #6D28D9;
+    border: 1px solid #DDD6FE;
+  }
+
+  &.completed {
+    background: #A7F3C3;
+    color: #047857;
+    border: 1px solid #86EFAC;
+  }
+
+  &.failed {
+    background: #FEE2E2;
+    color: #B91C1C;
+    border: 1px solid #FCA5A5;
+  }
+
+  &.expired {
+    background: #F3F4F6;
+    color: #9CA3AF;
+    border: 1px solid #E5E7EB;
+  }
+
+
+
+
+
+}
+
+// Device Responsiveness
+.big-device {
+  display: inline-block !important;
+
+  @media (max-width: 768px) {
+    display: none !important;
+  }
+}
+
+.small-device {
+  display: none !important;
+
+  @media (max-width: 768px) {
+    display: inline-block !important;
+  }
+}
+
+textarea {
+  resize: none;
+}
+
+.pad-0 {
+  padding: 0 !important;
+}
+
+.m-0 {
+  margin: 0 !important;
+}

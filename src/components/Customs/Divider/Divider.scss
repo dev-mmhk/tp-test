@@ -1,0 +1,30 @@
+/* styles/divider.scss */
+.divider-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    .divider-text {
+        white-space: nowrap;
+    }
+
+    .stripe {
+        flex: 1;
+        height: 0.3px;
+        background-color: #AAB2C0;
+        // background-image: repeating-linear-gradient(45deg,
+        //         #3b82f6 0px,
+        //         #3b82f6 5px,
+        //         #fff 5px,
+        //         #fff 10px);
+    }
+
+    .left-stripe {
+        border-bottom-left-radius: 3.5px;
+    }
+
+    .right-stripe {
+        border-bottom-right-radius: 3.5px;
+    }
+}

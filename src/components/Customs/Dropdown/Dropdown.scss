@@ -1,0 +1,117 @@
+.custom-dropdown-wrapper {
+    position: relative;
+    display: inline-block;
+
+    .disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+
+        .dropdown-trigger {
+            pointer-events: none;
+        }
+    }
+
+    /* ---------- Trigger Area ---------- */
+    .dropdown-trigger {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        user-select: none;
+    }
+
+    /* ---------- Arrow Icon rotation ---------- */
+    .dropdown-arrow-icon {
+        display: inline-flex;
+        transition: transform 0.25s ease-in-out;
+
+        &.rotate {
+            transform: rotate(180deg);
+        }
+    }
+
+    /* ---------- Dropdown Overlay ---------- */
+    .dropdown-overlay {
+        position: absolute;
+        opacity: 0;
+        transform: scale(0.95) translateY(-6px);
+        pointer-events: none;
+        transition:
+            opacity 0.18s ease,
+            transform 0.18s ease;
+        z-index: 99999;
+        border-radius: 6px;
+        background: #FFF;
+        border: 0.4px solid var(--Miscellaneous-Tab---Unselected, #BFC0C0);
+        box-shadow: 0 0 100px 15px rgba(0, 0, 0, 0.15);
+
+        /* Open animation */
+        &.open {
+            opacity: 1;
+            pointer-events: auto;
+            transform: scale(1) translateY(0);
+        }
+
+        /* ---------- Positioning ---------- */
+
+        /* LEFT TOP */
+        &.left-top {
+            bottom: 100%;
+            left: 0;
+            margin-top: 8px;
+            transform-origin: left bottom;
+        }
+
+        /* LEFT BOTTOM */
+        &.left-bottom {
+            top: 100%;
+            left: 0;
+            margin-top: 15px;
+            transform-origin: left top;
+        }
+
+        /* RIGHT TOP */
+        &.right-top {
+            bottom: 100%;
+            right: 0;
+            margin-top: 8px;
+            transform-origin: right bottom;
+        }
+
+        /* RIGHT BOTTOM */
+        &.right-bottom {
+            top: 100%;
+            right: 0;
+            margin-top: 15px;
+            transform-origin: right top;
+        }
+
+        /* ---------- Custom Scrollbar ---------- */
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: #c2c2c2 transparent;
+
+        /* Chrome / Edge / Safari */
+        &::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        &::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        &::-webkit-scrollbar-thumb {
+            background: #c2c2c2;
+            border-radius: 6px;
+            transition: background 0.2s ease;
+        }
+
+        &::-webkit-scrollbar-thumb:hover {
+            background: #a8a8a8;
+        }
+
+        /* ---------- Overlay Content ---------- */
+        .dropdown-content {
+            padding: 4px 0;
+        }
+    }
+}

@@ -1,0 +1,52 @@
+/* BACKDROP */
+.drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0);
+    backdrop-filter: blur(0px);
+    transition: all 0.55s ease;
+    pointer-events: none;
+    z-index: 999;
+}
+
+.drawer-backdrop.open {
+    background: rgba(0, 0, 0, 0);
+    // backdrop-filter: blur(2px);
+    pointer-events: auto;
+}
+
+/* DRAWER BASE */
+.drawer {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    background: #fff;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    border-right: 0.3px solid var(--Miscellaneous-Tab---Unselected, #BFC0C0);
+    background: #FFF;
+
+
+    transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* LEFT */
+.drawer-left {
+    left: 0;
+    transform: translateX(-100%);
+}
+
+.drawer-left.open {
+    transform: translateX(0);
+}
+
+/* RIGHT */
+.drawer-right {
+    right: 0;
+    transform: translateX(100%);
+}
+
+.drawer-right.open {
+    transform: translateX(0);
+}

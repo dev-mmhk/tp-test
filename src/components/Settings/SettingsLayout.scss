@@ -1,0 +1,88 @@
+// Existing SCSS provided by the user
+.settings {
+    width: 100%;
+    padding: 50px 15px 0 15px;
+
+    @media(max-width: 768px) {
+        padding: 0;
+        // padding-top: 20px;
+    }
+
+    .settings-container {
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto;
+        height: calc(100vh - 56px - 24px - 70px - 50px - 0.3px);
+        // border-radius: 6px 6px 0 0;
+        // border-top: 0.3px solid var(--Miscellaneous-Tab---Unselected, #BFC0C0);
+        // border-left: 0.3px solid var(--Miscellaneous-Tab---Unselected, #BFC0C0);
+        // border-right: 0.3px solid var(--Miscellaneous-Tab---Unselected, #BFC0C0);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        overflow: hidden;
+
+        @media(max-width: 768px) {
+            // height: calc(100vh - 56px - 78px);
+            height: calc(100vh - 56px - 58px);
+            padding: 0;
+            border: none;
+        }
+
+        .settings-tabs {
+            width: 100%;
+            max-width: 1048px;
+            margin: 0 auto;
+            padding: 0 24px;
+            height: 66px;
+
+            display: flex;
+            // justify-content: space-between;
+            align-items: center;
+            gap: 50px;
+
+            border-bottom: 0.3px solid var(--Miscellaneous-Tab---Unselected, #BFC0C0);
+
+            @media (max-width: 768px) {
+                overflow-x: auto;
+                gap: 16px;
+                display: none;
+            }
+
+            .tab {
+                flex: 0 0 auto;
+                height: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 0 8px;
+                cursor: pointer;
+
+                color: #10303F;
+                font-size: 16px;
+                font-weight: 400;
+                line-height: 26px;
+
+                border-bottom: 2px solid transparent;
+                transition: all 0.3s ease-in-out;
+
+                &:hover,
+                &.active {
+                    color: #0058BC;
+                    border-bottom: 2px solid #0058BC;
+                }
+            }
+        }
+
+        .settings-inner-layout {
+            width: 100%;
+            height: calc(100vh - 56px - 24px - 70px - 50px - 66px - 5px); // last 20px extra space for padding
+
+            @media(max-width: 768px) {
+                padding-bottom: 5px;
+                height: calc(100vh - 56px - 58px - 2px);
+            }
+        }
+    }
+}

@@ -1,0 +1,31 @@
+.header-dropdown {
+    @media(max-width: 768px) {
+        display: none;
+    }
+}
+
+.dropdown-child {
+    width: 155px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    outline: none;
+    border: none;
+    border-radius: 4px;
+    background: #8FB39E;
+
+    color: #10303F;
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 22px;
+    /* 122.222% */
+    transition: all 0.3s ease-in-out;
+
+    &:hover {
+        opacity: 0.9;
+    }
+}

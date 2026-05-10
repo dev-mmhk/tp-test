@@ -1,0 +1,103 @@
+.select-wrapper {
+    position: relative;
+    display: block;
+    width: 100%;
+}
+
+/* Trigger stays same */
+.select-trigger {
+    height: 100%;
+    cursor: pointer;
+    user-select: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+/* Dropdown basic style — portal will set absolute coords inline */
+.select-dropdown {
+    opacity: 0;
+    display: none;
+
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    max-height: 260px;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+/* OPEN */
+.select-dropdown.open {
+    opacity: 1;
+    display: block;
+    transform: translateY(0);
+}
+
+/* POSITION modifiers (optional tweaks) */
+.select-dropdown.bottom {
+    transform-origin: top center;
+}
+
+.select-dropdown.top {
+    transform-origin: bottom center;
+}
+
+/* SEARCH BAR */
+.select-search {
+    position: sticky;
+    top: 0;
+    background: #ffffff;
+    padding: 0 12px;
+    z-index: 10;
+    // height: 78px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    border-bottom: 0.3px solid #f1f1f1;
+
+    input {
+        width: 100%;
+        height: 44px;
+        padding: 5px 15px;
+        border-radius: 4px;
+        border: 0.3px solid #BFC0C0;
+        outline: none;
+    }
+}
+
+/* rest unchanged... */
+.select-content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 0 0 8px 0;
+}
+
+.select-item {
+    padding: 10px 16px;
+    font-size: 16px;
+    cursor: pointer;
+    border-bottom: 0.3px solid #f1f1f1;
+    transition: all 0.15s ease;
+    user-select: none;
+    font-weight: 500;
+
+    &:hover {
+        background: #C2E3FA;
+    }
+}
+
+.select-item.active {
+    font-weight: 600;
+    background: #C2E3FA;
+}
+
+.select-item.empty {
+    text-align: center;
+    color: #777;
+}

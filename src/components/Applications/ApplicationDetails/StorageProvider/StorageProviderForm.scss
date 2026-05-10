@@ -1,0 +1,128 @@
+.storage-provider-form {
+    margin: 24px 0;
+    display: flex;
+    flex-direction: column;
+    // align-items: center;
+    // justify-content: center;
+    gap: 14px;
+
+    .field-container {
+        padding-bottom: 15px;
+        padding-left: 36px;
+        margin-right: 13px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+
+        max-height: 420px;
+        transition: all 0.3s ease-in-out;
+
+        @media(max-width: 768px) {
+            height: 450px;
+            max-height: 100%;
+        }
+
+        &::-webkit-scrollbar-thumb {
+            // background: #02a3204d;
+            // background: transparent;
+            background: #D6DAE1;
+            border-radius: 10px;
+            cursor: pointer;
+            min-height: 30px;
+            /* Set your desired fixed height */
+            max-height: 30px;
+            /* Ensure it doesn't exceed the desired fixed height */
+            background-clip: padding-box;
+        }
+
+        &:hover::-webkit-scrollbar-thumb {
+            /* The color you want to appear on hover */
+            background: #D6DAE180;
+        }
+
+        &::-webkit-scrollbar {
+            height: 10px;
+            width: 6px;
+        }
+
+        &::-webkit-scrollbar-track {
+            box-shadow: inset 0 0 5px #fff;
+            background: #c9c7c7;
+            /* Match this margin to the height of your sticky header (76px) */
+            margin: 0 0 0 0;
+        }
+    }
+
+    .description-container {
+        margin-right: 26px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+
+        .description {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+
+            .header {
+                color: #10303F;
+                font-size: 16px;
+                font-style: normal;
+                font-weight: 500;
+                line-height: 16px;
+            }
+
+            .content {
+                color: #10303F;
+                font-size: 16px;
+                font-style: normal;
+                font-weight: 400;
+                line-height: 26px;
+            }
+        }
+    }
+
+    .input-container {
+        padding-right: 13px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+
+        .header {
+            color: #10303F;
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 500;
+            line-height: 16px;
+        }
+
+        .select-input,
+        input {
+            width: 598px;
+            max-width: 100%;
+            height: 56px;
+            padding: 5px 15px;
+            border-radius: 4px;
+            border: 0.3px solid var(--Miscellaneous-Tab---Unselected, #BFC0C0);
+            outline: none;
+            transition: all 0.3s ease-in-out;
+
+            color: #10303F;
+            font-size: 16px;
+            font-weight: 500;
+            line-height: 26px;
+
+            &:focus {
+                border: 0.3px solid #284CA8;
+                box-shadow: 0 0 0 2px rgba(24, 87, 97, 0.2);
+
+                /* Additional password validation styles */
+                &:invalid {
+                    border: 0.3px solid #BF0020;
+                    box-shadow: 0 0 4px rgba(220, 53, 69, 0.4);
+                }
+            }
+        }
+    }
+}

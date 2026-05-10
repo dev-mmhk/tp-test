@@ -1,0 +1,70 @@
+.auth-user {
+    height: 40px;
+    width: 40px;
+    border-radius: 50%;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.overlay-dropdown-container {
+    width: 275px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    .user-info {
+        padding: 6px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+
+        .user-details {
+            display: flex;
+            flex-direction: column;
+            max-width: 175px; // 👈 IMPORTANT (adjust as needed)
+
+            h1 {
+                color: #10303F;
+                font-size: 16px;
+                font-weight: 500;
+                line-height: 26px;
+            }
+
+            p {
+                color: #10303F;
+                font-size: 16px;
+                font-weight: 400;
+                line-height: 21px;
+
+                /* ✅ truncate overflowed email */
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+        }
+    }
+
+    .menu-item {
+        cursor: pointer;
+        border-radius: 6px;
+        padding: 6px;
+        color: #10303F;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 26px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        transition: all 0.3s ease-in-out;
+
+        &:hover,
+        &:active,
+        &.active {
+            background: #C2E3FA;
+        }
+
+    }
+}
